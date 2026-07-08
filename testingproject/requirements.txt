@@ -1,4 +1,7 @@
 faster-whisper>=1.0.0
 sounddevice>=0.4.6
+silero-vad>=5.0
 numpy>=1.24
+torch>=2.0
+openwakeword>=0.6.0
 rapidfuzz>=3.0
