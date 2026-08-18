@@ -1,0 +1,62 @@
+# QNova non-secret configuration. Environment variables override these values.
+# Never put OPENAI_API_KEY or OPENWEATHER_API_KEY in this file.
+
+timezone = "Asia/Kolkata"
+
+[database]
+path = "~/ArduinoApps/QNova/data/qnova.db"
+busy_timeout_ms = 5000
+write_retries = 3
+
+[sensors]
+poll_interval_s = 5.0
+stale_s = 20.0
+# These thresholds drive Linux-side analysis only; STM32 safety remains independent.
+warn_ppm = 400.0
+alarm_ppm = 800.0
+clear_ppm = 300.0
+clear_hold_s = 30
+mq_warmup_s = 180
+
+[energy]
+nominal_volts = 230.0
+max_gap_s = 30
+cycle_days = 60
+# Channel order: room light, back light, pc back light, lamp.
+device_watts = [12.0, 10.0, 8.0, 9.0]
+standby_hours_per_day = 8.0
+projection_min_days = 3
+weighted_projection_min_days = 14
+top_consumer_reduction_pct = 10.0
+standby_reduction_pct = 75.0
+night_reduction_pct = 75.0
+slab_proximity_pct = 15.0
+night_runtime_days = 3
+rising_trend_pct = 20.0
+ac_watts = 1500.0
+ac_avoided_hours = 2.0
+tariff_slabs = [
+  [100.0, 0.0], [200.0, 2.35], [400.0, 4.70], [500.0, 6.30],
+  [600.0, 8.40], [800.0, 9.45], [1000.0, 10.50], ["unbounded", 11.55],
+]
+
+[comfort]
+comfort_min_c = 23.0
+comfort_max_c = 29.0
+vent_delta_c = 2.0
+vent_max_c = 30.0
+forecast_hours = 12
+
+[weather]
+# Required for weather. Replace and uncomment both; no household location is assumed.
+# latitude = YOUR_LATITUDE
+# longitude = YOUR_LONGITUDE
+cache_s = 900
+timeout_s = 10.0
+
+[llm]
+model = "gpt-5.6-luna"
+timeout_s = 10.0
+max_retries = 1
+temperature = 0.3
+max_tool_iterations = 6
